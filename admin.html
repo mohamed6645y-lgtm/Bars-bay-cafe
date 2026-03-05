@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم Bars Bay</title>
+    <style>
+        :root { --gold: #c9a050; --dark-bg: #05161a; --card-bg: #0b3d3f; }
+        body { background: var(--dark-bg); color: white; font-family: 'Segoe UI', sans-serif; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: auto; }
+        .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--gold); padding-bottom: 10px; margin-bottom: 20px; }
+        
+        .tabs { display: flex; gap: 10px; margin-bottom: 20px; }
+        .tab-btn { background: var(--card-bg); color: white; border: 1px solid var(--gold); padding: 10px 20px; cursor: pointer; border-radius: 5px; }
+        .tab-btn.active { background: var(--gold); color: black; font-weight: bold; }
+        
+        .section { background: var(--card-bg); padding: 25px; border-radius: 15px; display: none; }
+        .section.active { display: block; }
+        
+        input, select, textarea { width: 100%; padding: 12px; margin: 10px 0; border-radius: 8px; border: none; box-sizing: border-box; background: #000; color: #fff; }
+        .btn-save { background: var(--gold); color: black; padding: 15px; border: none; width: 100%; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 16px; }
+        .logout-btn { background: transparent; color: #ff4757; border: 1px solid #ff4757; cursor: pointer; padding: 5px 15px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>لوحة التحكم 🛠️</h1>
+        <button class="logout-btn" id="logoutBtn">تسجيل خروج</button>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="showTab('add-item')">إضافة أصناف</button>
+        <button class="tab-btn" onclick="showTab('account-settings')">إعدادات الحساب</button>
+    </div>
+
+    <div id="add-item" class="section active">
+        <h3>إضافة منتج جديد للمنيو</h3>
+        <form id="addForm">
+            <input type="text" id="itemName" placeholder="اسم المنتج (مثلاً: تشيز كيك)" required>
+            <input type="number" id="itemPrice" placeholder="السعر (ج.م)" required>
+            <select id="itemCategory">
+                <option value="غربي">الركن الغربي </option>
+                <option value="غربي2">الركن الغربي  2</option>
+                <option value="معجنات">معجنات</option>
+            </select>
+            <textarea id="itemDesc" placeholder="وصف المنتج (اختياري)"></textarea>
+            <button type="submit" class="btn-save" id="saveBtn">حفظ في المنيو ✅</button>
+        </form>
+    </div>
+
+    <div id="account-settings" class="section">
+        <h3>تغيير بيانات الدخول</h3>
+        <p style="font-size: 12px; color: #aaa;">* ملاحظة: سيتم تحديث البيانات الحالية التي تستخدمها للدخول.</p>
+        <input type="email" id="newEmail" placeholder="الإيميل الجديد">
+        <button class="btn-save" style="margin-bottom: 20px;" id="updateEmailBtn">تحديث الإيميل</button>
+        
+        <input type="password" id="newPassword" placeholder="الباسورد الجديد">
+        <button class="btn-save" id="updatePassBtn">تحديث الباسورد</button>
+    </div>
+</div>
+
+<script>
+    function showTab(tabId) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        event.currentTarget.classList.add('active');
+    }
+</script>
+
+<script type="module" src="admin-app.js"></script>
+
+</body>
+</html>
